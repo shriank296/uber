@@ -21,9 +21,11 @@ class Ride(TimeStampMixin, Base):
     )
     rider_id: Mapped[UUID] = mapped_column(
         ForeignKey("riders.id"),
+        index=True,
     )
     driver_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("drivers.id"),
+        index=True,
     )
     pickup_latitude: Mapped[float] = mapped_column(Float)
     pickup_longitude: Mapped[float] = mapped_column(Float)
@@ -36,6 +38,7 @@ class Ride(TimeStampMixin, Base):
             values_callable=lambda enum_cls: [member.value for member in enum_cls],
         ),
         default=RideStatus.REQUESTED,
+        index=True,
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

@@ -71,6 +71,13 @@ async def session(database: Database) -> AsyncGenerator[AsyncSession]:
         yield db_session
 
 
+@pytest_asyncio.fixture
+async def session2(database: Database) -> AsyncGenerator[AsyncSession]:
+    """Used to test skip lock logic"""
+    async for db_session in database.get_async_session():
+        yield db_session
+
+
 @pytest.fixture
 def test_client(
     test_settings: AppSettings, clean_database: None

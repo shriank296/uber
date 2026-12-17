@@ -4,7 +4,9 @@ import pytest
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from tests.factories.driver import DriverFactory
 from tests.factories.rider import RiderFactory
+from uber.models.driver import Driver
 from uber.models.rider import Rider
 from uber.repository.ride import RideRepository
 
@@ -14,6 +16,11 @@ def ride_repository(session: AsyncSession) -> RideRepository:
     return RideRepository(session)
 
 
+@pytest.fixture
+def ride_repository2(session2: AsyncSession) -> RideRepository:
+    return RideRepository(session2)
+
+
 @pytest_asyncio.fixture
 async def create_rider(session: AsyncSession) -> Rider:
     rider = RiderFactory.build()
@@ -21,6 +28,18 @@ async def create_rider(session: AsyncSession) -> Rider:
         session.add(rider)
         await session.flush()
     return rider
+
+
+@pytest_asyncio.fixture
+async def create_driver(session: AsyncSession):
+    async def _create_driver(**kwargs) -> Driver:
+        driver = DriverFactory.build(**kwargs)
+        async with session.begin():
+            session.add(driver)
+            await session.flush()
+        return driver
+
+    return _create_driver
 
 
 @pytest_asyncio.fixture

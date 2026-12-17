@@ -5,6 +5,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from uber.models import Ride
+from uber.models.driver import Driver
+from uber.models.enums import DriverStatus
 
 
 class RideRepository:
@@ -28,3 +30,14 @@ class RideRepository:
         """Get rides by rider"""
         statement = select(Ride).where(Ride.rider_id == rider_id)
         return (await self.session.scalars(statement)).all()
+
+    async def get_available_driver(self) -> Driver | None:
+        """Get available driver"""
+        statement = (
+            select(Driver)
+            .where(Driver.status == DriverStatus.AVAILABLE)
+            .order_by(Driver.created_at, Driver.id)
+            .limit(1)
+            .with_for_update(skip_locked=True)
+        )
+        return (await self.session.scalars(statement)).one_or_none()
