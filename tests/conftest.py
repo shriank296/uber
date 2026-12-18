@@ -53,7 +53,7 @@ def cleanup_engine(test_settings: AppSettings) -> Generator[Engine]:
 @pytest.fixture
 def clean_database(cleanup_engine: Engine) -> None:
     with cleanup_engine.begin() as connection:
-        connection.execute(text("TRUNCATE TABLE riders, drivers, rides"))
+        connection.execute(text("TRUNCATE TABLE riders, drivers, rides, outbox_events"))
 
 
 @pytest_asyncio.fixture

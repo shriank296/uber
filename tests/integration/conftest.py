@@ -8,7 +8,9 @@ from tests.factories.driver import DriverFactory
 from tests.factories.rider import RiderFactory
 from uber.models.driver import Driver
 from uber.models.rider import Rider
+from uber.repository.outbox_event import OutboxEventRepository
 from uber.repository.ride import RideRepository
+from uber.repository.rider import RiderRepository
 
 
 @pytest.fixture
@@ -49,3 +51,13 @@ async def create_multiple_riders(session: AsyncSession) -> Iterable[Rider]:
         session.add_all(riders)
         await session.flush()
     return riders
+
+
+@pytest.fixture
+def rider_repository(session: AsyncSession) -> RiderRepository:
+    return RiderRepository(session)
+
+
+@pytest.fixture
+def outbox_event_repository(session: AsyncSession) -> OutboxEventRepository:
+    return OutboxEventRepository(session)

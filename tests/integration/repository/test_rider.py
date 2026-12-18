@@ -8,11 +8,6 @@ from uber.models.rider import Rider
 from uber.repository.rider import RiderRepository
 
 
-@pytest.fixture
-def rider_repository(session: AsyncSession) -> RiderRepository:
-    return RiderRepository(session)
-
-
 async def test_get_by_id_returns_when_rider_exists(
     session: AsyncSession, rider_repository: RiderRepository
 ) -> None:
